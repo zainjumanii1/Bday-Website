@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Begum Sahiba ❤️</title>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary-red: #e60039;
+      --deep-wine: #2b0410;
+      --gold-accent: #ffd700;
+      --card-bg: rgba(255, 255, 255, 0.08);
+      --card-border: rgba(255, 215, 0, 0.25);
+      --text-light: #fff5f7;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: radial-gradient(circle, #3d0617 0%, #170209 100%);
+      color: var(--text-light);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* --- FLOATING ANIMATIONS --- */
+    #floating-elements {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .floating-item {
+      position: absolute;
+      bottom: -60px;
+      animation: floatUp 9s linear infinite;
+      opacity: 0.7;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(0.8) rotate(0deg); opacity: 0.8; }
+      100% { transform: translateY(-115vh) scale(1.2) rotate(360deg); opacity: 0; }
+    }
+
+    /* --- LOVE THEME LOGIN SCREEN --- */
+    #login-screen {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: radial-gradient(circle, #310412 0%, #0d0105 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+      padding: 20px;
+    }
+
+    .login-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 77, 109, 0.4);
+      border-radius: 20px;
+      padding: 40px 30px;
+      width: 100%;
+      max-width: 400px;
+      text-align: center;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 10px 35px rgba(0, 0, 0, 0.6);
+    }
+
+    .login-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: 3rem;
+      color: #ff4d6d;
+      margin-bottom: 10px;
+      text-shadow: 0 0 10px rgba(255, 77, 109, 0.5);
+    }
+
+    .login-subtitle {
+      font-size: 0.9rem;
+      color: #ffb3c1;
+      margin-bottom: 25px;
+    }
+
+    .input-group {
+      margin-bottom: 20px;
+      text-align: left;
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 0.8rem;
+      color: #ffb3c1;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 12px 16px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 77, 109, 0.3);
+      border-radius: 10px;
+      color: #fff;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .input-group input:focus {
+      border-color: #ff4d6d;
+      box-shadow: 0 0 10px rgba(255, 77, 109, 0.4);
+    }
+
+    .login-btn {
+      width: 100%;
+      padding: 12px;
+      background: linear-gradient(135deg, #ff4d6d 0%, #c90035 100%);
+      border: none;
+      border-radius: 10px;
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 10px;
+      box-shadow: 0 4px 15px rgba(255, 77, 109, 0.4);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .login-btn:hover {
+      transform: translateY(-2deg);
+      box-shadow: 0 6px 20px rgba(255, 77, 109, 0.6);
+    }
+
+    .error-msg {
+      color: #ff3366;
+      font-size: 0.85rem;
+      margin-top: 15px;
+      display: none;
+    }
+
+    /* --- COUNTDOWN TEASER OVERLAY --- */
+    #countdown-screen {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: radial-gradient(circle, #2a030e 0%, #0d0105 100%);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      z-index: 999;
+      opacity: 0;
+      transition: opacity 1s ease, visibility 1s ease;
+    }
+
+    .fancy-heading {
+      font-family: 'Great Vibes', cursive;
+      font-size: 3.5rem;
+      color: #ff4d6d;
+      text-shadow: 0 0 15px rgba(255, 77, 109, 0.6);
+      margin-bottom: 20px;
+      line-height: 1.2;
+    }
+
+    .timer-container {
+      display: flex;
+      gap: 15px;
+      margin: 30px 0;
+    }
+
+    .time-box {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 77, 109, 0.3);
+      padding: 15px;
+      border-radius: 12px;
+      min-width: 75px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    }
+
+    .time-box .number {
+      font-size: 2rem;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .time-box .label {
+      font-size: 0.75rem;
+      color: #ffb3c1;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    .sub-teaser {
+      font-size: 1.1rem;
+      color: #ffe6eb;
+      margin-top: 15px;
+      max-width: 500px;
+      line-height: 1.6;
+    }
+
+    /* --- MAIN WEBSITE CONTENT --- */
+    #main-content {
+      display: none;
+      opacity: 0;
+      transition: opacity 1.5s ease;
+      position: relative;
+      z-index: 2;
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    header h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 4.5rem;
+      color: #ff4d6d;
+      text-shadow: 0 0 20px rgba(255, 77, 109, 0.5);
+    }
+
+    header p {
+      font-size: 1.3rem;
+      color: #ffb3c1;
+      margin-top: 5px;
+    }
+
+    .section-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.8rem;
+      text-align: center;
+      color: var(--gold-accent);
+      margin: 50px 0 30px;
+    }
+
+    /* MEDIA GALLERY GRID */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .media-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      overflow: hidden;
+      backdrop-filter: blur(8px);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .media-card:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 10px 25px rgba(255, 77, 109, 0.3);
+    }
+
+    .media-card img, .media-card video {
+      width: 100%;
+      height: 320px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .media-caption {
+      padding: 15px;
+      text-align: center;
+      font-size: 0.95rem;
+      color: #ffe6eb;
+    }
+
+    /* LETTER SECTION */
+    .letter-section {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 40px;
+      margin-top: 50px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    }
+
+    .letter-body {
+      font-size: 1.1rem;
+      line-height: 1.9;
+      color: #fff0f3;
+      white-space: pre-line;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 60px;
+      padding: 20px;
+      color: #ffb3c1;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 600px) {
+      .fancy-heading { font-size: 2.5rem; }
+      header h1 { font-size: 3.2rem; }
+      .timer-container { gap: 8px; }
+      .time-box { min-width: 60px; padding: 10px; }
+      .time-box .number { font-size: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- FLOATING HEARTS & ROSES ANIMATION -->
+  <div id="floating-elements"></div>
+
+  <!-- ROMANTIC LOGIN OVERLAY -->
+  <div id="login-screen">
+    <div class="login-card">
+      <div class="login-title">Only For You ❤️</div>
+      <div class="login-subtitle">Enter credentials to unlock the portal</div>
+      
+      <form id="login-form" onsubmit="handleLogin(event)">
+        <div class="input-group">
+          <label for="username">Username</label>
+          <input type="text" id="username" placeholder="Enter username" required autocomplete="off" />
+        </div>
+        
+        <div class="input-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" placeholder="Enter password" required />
+        </div>
+        
+        <button type="submit" class="login-btn">Unlock Love Portal ✨</button>
+        <div id="error-msg" class="error-msg">Incorrect credentials, please try again! 💖</div>
+      </form>
+    </div>
+  </div>
+
+  <!-- COUNTDOWN SCREEN (Visible until August 25th) -->
+  <div id="countdown-screen">
+    <div class="fancy-heading">
+      The Surprise is on Its Way ❤️🌹
+    </div>
+
+    <div class="timer-container">
+      <div class="time-box"><div class="number" id="days">00</div><div class="label">Days</div></div>
+      <div class="time-box"><div class="number" id="hours">00</div><div class="label">Hours</div></div>
+      <div class="time-box"><div class="number" id="minutes">00</div><div class="label">Mins</div></div>
+      <div class="time-box"><div class="number" id="seconds">00</div><div class="label">Secs</div></div>
+    </div>
+
+    <div class="sub-teaser">
+      kindly wait for a while and visit us on sharp time ❤️😘
+    </div>
+  </div>
+
+  <!-- UNLOCKED SURPRISE CONTENT -->
+  <div id="main-content">
+    <header>
+      <h1>Happy Birthday, Saira! ❤️</h1>
+      <p>To my dearest Begum Sahiba ✨</p>
+    </header>
+
+    <!-- MEMORY GALLERY -->
+    <h2 class="section-title">Precious Moments</h2>
+    <div class="gallery-grid">
+      
+      <div class="media-card">
+        <img src="82168.jpg" alt="Saira">
+        <div class="media-caption">The warmth in your eyes brighten up my entire world. ✨</div>
+      </div>
+
+      <div class="media-card">
+        <video controls loop poster="82204.jpg">
+          <source src="82123.mp4" type="video/mp4">
+          Your browser does not support video playback.
+        </video>
+        <div class="media-caption">Your sweet smile is my absolute favorite sight. 😘</div>
+      </div>
+
+      <div class="media-card">
+        <img src="82204.jpg" alt="Begum Sahiba">
+        <div class="media-caption">Elegance in every glance, my royalty. 👑</div>
+      </div>
+
+      <div class="media-card">
+        <img src="82238.jpg" alt="Saira">
+        <div class="media-caption">Graceful, beautiful, and irreplaceable. ❤️</div>
+      </div>
+
+      <div class="media-card">
+        <img src="82251.jpg" alt="Saira">
+        <div class="media-caption">Your laughter is the sweetest rhythm in my life. 🌸</div>
+      </div>
+
+      <div class="media-card">
+        <video controls loop poster="82174.jpg">
+          <source src="82177.mp4" type="video/mp4">
+          Your browser does not support video playback.
+        </video>
+        <div class="media-caption">Every single moment with you is a cherished memory. 💕</div>
+      </div>
+
+      <div class="media-card">
+        <img src="82189.jpg" alt="Begum Sahiba">
+        <div class="media-caption">Forever captivating my heart, day after day. 🌹</div>
+      </div>
+
+      <div class="media-card">
+        <img src="82223.jpg" alt="Saira">
+        <div class="media-caption">Pure comfort and peace whenever I see you. 🧸</div>
+      </div>
+
+      <div class="media-card">
+        <img src="82221.jpg" alt="Begum Sahiba">
+        <div class="media-caption">Always holding my entire heart. ❤️</div>
+      </div>
+
+      <div class="media-card">
+        <img src="82174.jpg" alt="Saira">
+        <div class="media-caption">Celebrating the most amazing woman today and every day. ✨</div>
+      </div>
+
+    </div>
+
+    <!-- HEARTFELT LETTER -->
+    <div class="letter-section">
+      <h2 class="section-title" style="margin-top:0;">For My Begum Sahiba 💌</h2>
+      <div class="letter-body">
+        Dearest Saira,
+
+        Even though distance keeps us apart today, no amount of miles could ever lessen how deeply you are loved and cherished. You bring so much light, elegance, and pure warmth into my life every single day.
+
+        Calling you my Begum Sahiba isn't just a sweet nickname—it reflects the queenly grace you carry and the special place you hold in my heart. Today, on August 25th, I celebrate the wonderful person you are.
+
+        May your day be filled with endless smiles, peace, and all the love you continuously share with the world. Counting down every second until we can celebrate together in person.
+
+        Happy Birthday, my love! ❤️🌹
+      </div>
+    </div>
+
+    <footer>
+      Crafted with infinite love for Saira (Begum Sahiba) | 25th August ✨
+    </footer>
+  </div>
+
+  <script>
+    /* --- FLOATING HEARTS & ROSES CREATOR --- */
+    const icons = ['❤️', '🌹', '💖', '✨', '💕'];
+    function createFloatingItem() {
+      const container = document.getElementById('floating-elements');
+      const item = document.createElement('div');
+      item.classList.add('floating-item');
+      item.innerText = icons[Math.floor(Math.random() * icons.length)];
+      
+      item.style.left = Math.random() * 95 + 'vw';
+      item.style.fontSize = (Math.random() * 15 + 18) + 'px';
+      item.style.animationDuration = (Math.random() * 4 + 7) + 's';
+      
+      container.appendChild(item);
+
+      setTimeout(() => item.remove(), 11000);
+    }
+    setInterval(createFloatingItem, 450);
+
+    /* --- LOGIN HANDLING --- */
+    function handleLogin(event) {
+      event.preventDefault();
+      const user = document.getElementById('username').value.trim();
+      const pass = document.getElementById('password').value.trim();
+      const errorMsg = document.getElementById('error-msg');
+
+      if (user.toLowerCase() === 'saira' && pass.toLowerCase() === 'zain') {
+        errorMsg.style.display = 'none';
+        const loginScreen = document.getElementById('login-screen');
+        loginScreen.style.opacity = '0';
+        
+        setTimeout(() => {
+          loginScreen.style.display = 'none';
+          const countdownScreen = document.getElementById('countdown-screen');
+          countdownScreen.style.display = 'flex';
+          setTimeout(() => {
+            countdownScreen.style.opacity = '1';
+          }, 50);
+        }, 800);
+      } else {
+        errorMsg.style.display = 'block';
+      }
+    }
+
+    /* --- LIVE COUNTDOWN BACKWARDS TO COMING AUGUST 25 --- */
+    let timerInterval;
+    function updateCountdown() {
+      const now = new Date();
+      let targetYear = now.getFullYear();
+      let targetDate = new Date(`August 25, ${targetYear} 00:00:00`);
+
+      if (now.getTime() > targetDate.getTime()) {
+        targetDate = new Date(`August 25, ${targetYear + 1} 00:00:00`);
+      }
+
+      const diff = targetDate.getTime() - now.getTime();
+
+      if (diff <= 0) {
+        unlockSurprise();
+        return;
+      }
+
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / (1000 * 60)) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('days').innerText = String(d).padStart(2, '0');
+      document.getElementById('hours').innerText = String(h).padStart(2, '0');
+      document.getElementById('minutes').innerText = String(m).padStart(2, '0');
+      document.getElementById('seconds').innerText = String(s).padStart(2, '0');
+    }
+
+    timerInterval = setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    /* --- UNLOCK SURPRISE FUNCTION --- */
+    function unlockSurprise() {
+      clearInterval(timerInterval);
+      const countdownScreen = document.getElementById('countdown-screen');
+      const mainContent = document.getElementById('main-content');
+
+      countdownScreen.style.opacity = '0';
+      setTimeout(() => {
+        countdownScreen.style.display = 'none';
+        mainContent.style.display = 'block';
+        setTimeout(() => {
+          mainContent.style.opacity = '1';
+          confetti({
+            particleCount: 120,
+            spread: 80,
+            origin: { y: 0.6 },
+            colors: ['#ff4d6d', '#ffd700', '#ffffff']
+          });
+        }, 50);
+      }, 1000);
+    }
+  </script>
+</body>
+</html>
